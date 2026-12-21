@@ -1,0 +1,20 @@
+node_modules/
+dist/
+build/
+.cache/
+.env*
+.vite/
+vite.config.*.timestamp-*
+*.tsbuildinfo
+*-debug.log*
+logs/
+*.log
+.claude-replay.*
+.tmp-*
+
+# Configuración local
+.claude/
+
+# Material de Textil Perú que el sitio no usa: no se sube
+public/images/textil*
+public/images/equipo-textil-peru.jpg
