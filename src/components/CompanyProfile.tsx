@@ -1,3 +1,4 @@
+import { CLIENTS } from '../data/clients';
 import { Photo, frame, primaryButton, sectionTitle } from './ui';
 
 const principles = [
@@ -17,12 +18,6 @@ const team = [
   { name: 'Asesoría comercial', description: 'Te orienta en la elección del modelo, la tela y la personalización.' },
   { name: 'Producción textil', description: 'Se encarga del corte, el armado y la confección.' },
   { name: 'Personalización y acabados', description: 'Aplica el diseño y revisa la presentación final de las prendas.' },
-];
-
-const clientBrands = [
-  { name: 'Agrofutura', image: 'agrofutura', size: 'w-52' },
-  { name: 'Grupo Rocío', image: 'grupo-rocio', size: 'h-24' },
-  { name: 'Agrícola Cerro Prieto', image: 'cerro-prieto', size: 'w-48' },
 ];
 
 export default function CompanyProfile() {
@@ -78,7 +73,7 @@ export default function CompanyProfile() {
       <section aria-labelledby="clientes" className={`${frame} py-14 lg:py-20`}>
         <h2 id="clientes" className={sectionTitle}>Nuestros clientes</h2>
         <ul className="mt-6 grid gap-6 sm:mt-8 sm:grid-cols-3 sm:gap-5">
-          {clientBrands.map(({ name, image, size }) => (
+          {CLIENTS.map(({ name, image, size }) => (
             <li key={name}>
               <div className="grid h-36 place-items-center rounded-md border border-line p-4 sm:h-44"><Photo src={`images/clientes/${image}.webp`} alt="" className={`${size} max-h-full max-w-full object-contain`} /></div>
               <p className="mt-3 text-center text-lg font-semibold">{name}</p>

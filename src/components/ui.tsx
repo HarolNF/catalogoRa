@@ -5,6 +5,7 @@ import { catalogLineName, productSlug, type InvestmentProduct } from '../data/in
 export const frame = 'mx-auto w-full max-w-[1240px] px-5 sm:px-8';
 export const sectionTitle = 'text-[1.65rem] sm:text-4xl';
 const button = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md px-5 text-[0.95rem] font-semibold transition-colors';
+export const whiteButton = 'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md bg-white px-5 text-[0.95rem] font-semibold text-navy hover:bg-white/85';
 export const primaryButton = `${button} bg-brand text-white hover:bg-brand-dark`;
 export const whatsappButton = `${button} bg-whatsapp text-white hover:bg-[#0f6338]`;
 export const outlineButton = `${button} border border-line bg-white text-ink hover:border-brand hover:text-brand`;

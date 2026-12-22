@@ -65,3 +65,39 @@
     }
   }
 }
+
+/* Cinta de logos: avanza media pista de izquierda a derecha y vuelve a empezar sin salto. */
+@layer components {
+  .marquee {
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .marquee-track {
+    animation: marquee 32s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow-x: auto;
+      mask-image: none;
+    }
+
+    .marquee-track {
+      animation: none;
+    }
+
+    .marquee-track > [aria-hidden='true'] {
+      display: none;
+    }
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(-50%);
+  }
+}

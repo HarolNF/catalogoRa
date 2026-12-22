@@ -1,8 +1,11 @@
+import { CLIENTS } from '../data/clients';
 import { BRAND_NAME, whatsappHref } from '../data/company';
-import { INVESTMENT_PRODUCTS, PRODUCT_LINKS } from '../data/investmentCatalog';
-import { Photo, ProductCard, WhatsAppIcon, frame, primaryButton, sectionTitle, textLink } from './ui';
+import { PRODUCT_LINKS } from '../data/investmentCatalog';
+import Hero from './Hero';
+import { Photo, WhatsAppIcon, frame, sectionTitle, textLink, whiteButton } from './ui';
 
-const featured = ['CTI', 'GP6', 'MAM', 'MOC'];
+/** Copias de la lista de logos para que la cinta no muestre huecos. Debe ser un número par. */
+const CLIENT_COPIES = 4;
 const sectors = [
   { name: 'Industria y construcción', text: 'Camisas, chalecos de alta visibilidad, casacas y mamelucos.', image: 'sector-industria', line: 'uniformes-industriales', position: 'object-center' },
   { name: 'Agroindustria', text: 'Prendas de campo y sombreros con cubrenuca para trabajar al sol.', image: 'sector-agroindustria', line: 'uniformes-agroindustriales', position: 'object-center' },
@@ -12,21 +15,7 @@ const sectors = [
 export default function Home() {
   return (
     <>
-      <section className="on-dark relative isolate flex min-h-[min(34rem,calc(100svh-7rem))] items-end overflow-hidden bg-navy text-white lg:min-h-[37rem] lg:items-center">
-        <picture>
-          <source media="(max-width: 640px)" srcSet="images/sitio/portada-movil.webp" />
-          <img src="images/sitio/portada.webp" alt="" fetchPriority="high" className="absolute inset-0 -z-20 size-full object-cover" />
-        </picture>
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy via-navy/80 to-navy/20 lg:bg-linear-to-r lg:via-navy/75 lg:to-navy/10" />
-        <div className={`${frame} pt-32 pb-10 lg:py-20`}>
-          <h1 className="max-w-[15ch] text-[2.3rem] leading-[1.06] sm:text-5xl lg:text-[3.6rem]">Uniformes Textiles con la marca de tu empresa</h1>
-          <p className="mt-4 max-w-[46ch] text-[1.05rem] leading-relaxed text-white/90 sm:text-lg">Confeccionamos ropa de trabajo, gorros publicitarios y accesorios para empresas de Lima y provincias.</p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a href="#/productos" className={primaryButton}>Ver catálogo</a>
-            <a href={whatsappHref()} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md bg-white px-5 text-[0.95rem] font-semibold text-navy hover:bg-white/85"><WhatsAppIcon /> Solicitar cotización</a>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       <section aria-labelledby="lineas" className={`${frame} py-14 lg:py-20`}>
         <h2 id="lineas" className={sectionTitle}>Líneas de productos</h2>
@@ -61,13 +50,23 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="destacados" className={`${frame} py-14 lg:py-20`}>
-        <div className="flex flex-wrap items-center justify-between gap-x-6">
-          <h2 id="destacados" className={sectionTitle}>Los más versátiles</h2>
-          <a href="#/productos" className={textLink}>Ver todo el catálogo</a>
-        </div>
-        <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
-          {INVESTMENT_PRODUCTS.filter(({ reference }) => reference && featured.includes(reference)).map((product) => <ProductCard key={product.name} product={product} />)}
+      <section aria-labelledby="empresas" className="border-b border-line">
+        <div className={`${frame} grid grid-cols-1 items-center gap-8 py-12 lg:grid-cols-[1fr_2.1fr] lg:gap-12 lg:py-16`}>
+          <h2 id="empresas" className="text-[1.65rem] sm:text-3xl">Empresas que confían en nuestros productos</h2>
+          <div className="marquee overflow-hidden">
+            <div className="marquee-track flex w-max">
+              {Array.from({ length: CLIENT_COPIES }, (_, copy) => (
+                <ul key={copy} aria-hidden={copy > 0} className="flex shrink-0">
+                  {CLIENTS.map(({ name, image }) => (
+                    <li key={name} className="flex w-44 flex-col items-center gap-3 border-l border-line px-5 text-center sm:w-60 sm:px-8">
+                      <Photo src={`images/clientes/${image}.webp`} alt="" eager className="h-14 w-full object-contain sm:h-[4.5rem]" />
+                      <span className="text-sm leading-snug font-medium text-muted">{name}</span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -77,6 +76,18 @@ export default function Home() {
           <h2 id="taller" className={sectionTitle}>Del corte al bordado, cuidamos cada etapa</h2>
           <p className="mt-4 max-w-[50ch] leading-relaxed text-muted">En {BRAND_NAME} confeccionamos la prenda y aplicamos tu logo con bordado, estampado o sublimado, según la tela y el uso que le darás.</p>
           <a href="#/nosotros" className={`${textLink} mt-3`}>Conoce cómo trabajamos</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="pedidos" className="on-dark relative isolate overflow-hidden bg-brand text-white">
+        <Photo src="images/sitio/costura.webp" alt="" className="h-56 w-full object-cover md:absolute md:inset-y-0 md:left-0 md:-z-20 md:h-full md:w-3/5" />
+        <div className="absolute inset-y-0 left-0 -z-10 hidden w-[calc(60%+1px)] bg-linear-to-r from-brand/10 via-brand/40 to-brand md:block" />
+        <div className={`${frame} grid py-10 md:grid-cols-2 md:py-20 lg:py-24`}>
+          <div className="md:col-start-2 md:pl-10">
+            <h2 id="pedidos" className={sectionTitle}>Atendemos pedidos en todo el Perú</h2>
+            <p className="mt-3 max-w-[42ch] text-[1.05rem] leading-relaxed">Dinos qué prendas necesitas y la cantidad, y te preparamos una cotización.</p>
+            <a href={whatsappHref()} target="_blank" rel="noreferrer" className={`${whiteButton} mt-6 w-full sm:w-auto`}><WhatsAppIcon /> Cotiza tu pedido</a>
+          </div>
         </div>
       </section>
     </>
