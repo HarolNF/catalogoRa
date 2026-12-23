@@ -1,10 +1,11 @@
+import { Flag, ScanEye, UsersRound } from 'lucide-react';
 import { CLIENTS } from '../data/clients';
 import { Photo, frame, primaryButton, sectionTitle } from './ui';
 
 const principles = [
-  { name: 'Misión', description: 'Confeccionar prendas funcionales que respondan al trabajo diario y representen a cada marca.' },
-  { name: 'Visión', description: 'Ser una opción de confianza en confección textil para empresas del Perú.' },
-  { name: 'Valores', description: 'Escucha, responsabilidad y cuidado por los detalles, desde el pedido hasta el acabado.' },
+  { name: 'Misión', Icon: Flag, description: 'Confeccionar prendas funcionales que respondan al trabajo diario y representen a cada marca.' },
+  { name: 'Visión', Icon: ScanEye, description: 'Ser una opción de confianza en confección textil para empresas del Perú.' },
+  { name: 'Valores', Icon: UsersRound, description: 'Escucha, responsabilidad y cuidado por los detalles, desde el pedido hasta el acabado.' },
 ];
 
 const process = [
@@ -29,15 +30,18 @@ export default function CompanyProfile() {
           <p className="mt-4 max-w-[48ch] text-[1.05rem] leading-relaxed text-muted sm:text-lg">Confeccionamos y personalizamos uniformes, gorros y accesorios para equipos de trabajo, empresas y campañas en todo el Perú.</p>
           <a href="#/productos" className={`${primaryButton} mt-6 w-full sm:w-auto`}>Ver catálogo</a>
         </div>
-        <Photo src="images/sitio/taller.webp" alt="Mesas de trabajo con telas en un taller de confección" eager className="aspect-[3/2] w-full rounded-md object-cover" />
+        <Photo src="images/sitio/taller.webp" alt="Sala con máquinas de coser industriales" eager className="aspect-[3/2] w-full rounded-md object-cover" />
       </section>
 
-      <section aria-label="Misión, visión y valores" className="on-dark bg-navy text-white">
-        <div className={`${frame} grid gap-8 py-12 md:grid-cols-3 md:gap-12 lg:py-16`}>
-          {principles.map(({ name, description }) => (
-            <div key={name}>
-              <h2 className="text-2xl">{name}</h2>
-              <p className="mt-2 leading-relaxed text-white/85">{description}</p>
+      <section aria-label="Misión, visión y valores" className={`${frame} pb-6 lg:pb-8`}>
+        <div className="grid gap-5 md:grid-cols-3">
+          {principles.map(({ name, Icon, description }) => (
+            <div key={name} className="rounded-2xl bg-white p-6 shadow-[0_4px_32px_rgb(18_34_74/0.12)] md:pb-12 lg:p-8 lg:pb-16">
+              <div className="flex items-center gap-3">
+                <Icon size={36} strokeWidth={1.75} className="shrink-0 text-brand" aria-hidden="true" />
+                <h2 className="text-2xl">{name}</h2>
+              </div>
+              <p className="mt-4 leading-relaxed">{description}</p>
             </div>
           ))}
         </div>

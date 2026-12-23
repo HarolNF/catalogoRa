@@ -4,9 +4,9 @@ import { WhatsAppIcon, frame, primaryButton, whiteButton } from './ui';
 
 /** Cada foto tiene una versión para escritorio y otra con el sufijo -movil, en public/images/sitio. */
 const slides = [
-  { image: 'portada', label: 'Taller de confección' },
-  { image: 'portada-corte', label: 'Corte de tela' },
-  { image: 'portada-maquina', label: 'Costura a máquina' },
+  { image: 'portada-taller', label: 'Taller de confección' },
+  { image: 'portada-conos', label: 'Conos de hilo en planta' },
+  { image: 'portada-hilos', label: 'Acabado de prendas' },
 ];
 const SLIDE_MS = 6000;
 
